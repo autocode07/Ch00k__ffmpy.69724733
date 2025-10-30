@@ -105,9 +105,9 @@ class FFmpeg:
             )
         except OSError as e:
             if e.errno == errno.ENOENT:
-                raise FFExecutableNotFoundError(f"Executable '{self.executable}' not found")
-            else:
                 raise
+            else:
+                raise FFExecutableNotFoundError(f"Executable '{self.executable}' not found")
 
         o_stdout, o_stderr = self.process.communicate(input=input_data)
         if self.process.returncode != 0:
