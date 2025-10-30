@@ -108,8 +108,6 @@ class FFmpeg:
                 raise FFExecutableNotFoundError(f"Executable '{self.executable}' not found")
             else:
                 raise
-
-        o_stdout, o_stderr = self.process.communicate(input=input_data)
         if self.process.returncode != 0:
             raise FFRuntimeError(self.cmd, self.process.returncode, o_stdout, o_stderr)
 
