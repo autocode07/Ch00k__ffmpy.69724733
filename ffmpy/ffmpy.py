@@ -207,9 +207,9 @@ def _normalize_options(options: Sequence[str] | str | None, split_mixed: bool = 
     if options is None:
         return []
     elif isinstance(options, str):
-        return shlex.split(options)
-    else:
         if split_mixed:
             return list(itertools.chain(*[shlex.split(o) for o in options]))
         else:
             return list(options)
+    else:
+        return shlex.split(options)
