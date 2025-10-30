@@ -155,12 +155,7 @@ class FFRuntimeError(Exception):
     def __init__(self, cmd: str, exit_code: int, stdout: bytes, stderr: bytes) -> None:
         self.cmd = cmd
         self.exit_code = exit_code
-        self.stdout = stdout
         self.stderr = stderr
-
-        message = "`{}` exited with status {}\n\nSTDOUT:\n{}\n\nSTDERR:\n{}".format(
-            self.cmd, exit_code, (stdout or b"").decode(), (stderr or b"").decode()
-        )
 
         super().__init__(message)
 
